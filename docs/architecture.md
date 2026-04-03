@@ -11,6 +11,8 @@ lib/
   app.dart
   main.dart
   core/
+    campus/
+    platform/
     state/
     theme/
   features/
@@ -45,6 +47,8 @@ App-level wiring. This is where global app setup, theme application, and future 
 Shared, cross-feature foundations.
 
 Current use:
+- campus profile and Silverest viewport data
+- platform-aware experience rules
 - theme colors
 - theme configuration
 - app screen definitions
@@ -76,7 +80,7 @@ Planned future features:
 
 Application integrations with platform capabilities or external providers.
 
-Current planned services:
+Current services:
 - `location/`
 - `maps/`
 
@@ -127,4 +131,6 @@ lib/
 ## Notes For Future Work
 
 - Google Maps API integration should be introduced as a dedicated map feature plus supporting service/config work, not embedded randomly through UI files.
+- The browser and desktop-style experience should stay useful even before the full mobile navigation surface is complete.
+- Campus search and routing should default to Silverest-only behavior, with optional handoff to full Google Maps for off-campus journeys.
 - This document should be updated whenever the project structure changes meaningfully.

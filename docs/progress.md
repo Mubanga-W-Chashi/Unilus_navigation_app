@@ -19,11 +19,15 @@ Last updated: 2026-04-03
 - Expanded the map feature into its own screen, viewmodel, models, and widgets
 - Added location and map service contracts to prepare for real integrations
 - Added a Google Maps setup note so plugin integration has a documented path
+- Added platform-aware landing behavior for browser-like surfaces, including a `Get app` prompt direction
+- Added a Silverest campus profile so the map feature can stay campus-scoped
+- Added map guidance for off-campus Google Maps handoff and future live route mode
 
 ## In Progress
 
 - Stabilizing the onboarding screen behavior across emulator lifecycle events
 - Preparing the map shell to receive Google Maps integration cleanly
+- Turning the app and web product direction into a consistent experience strategy
 
 ## Known Issues
 
@@ -31,16 +35,17 @@ Last updated: 2026-04-03
 - Scroll behavior needs to be validated again after the latest layout simplification
 - Offline detection is still simulated manually and is not tied to real connectivity yet
 - The actual Google Maps plugin and API-key setup have not been added yet
+- The active moving-route screen is still a planned next phase, not yet implemented
 
 ## Next Recommended Build Step
 
-Build the first real map foundation:
+Build the first real interactive map and route phase:
 
-- prepare the map feature structure for Google Maps
 - choose the mobile map plugin integration moment carefully so Windows development remains safe
 - add the Google Maps dependency and native platform setup
 - connect the map shell to a real provider-backed map surface
 - begin wiring location and permission services behind the UI
+- start the active route screen for on-phone navigation
 
 ## Important Planned Integrations
 

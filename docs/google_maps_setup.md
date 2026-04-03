@@ -8,6 +8,7 @@ This document records how Google Maps should be introduced into Unilus Navigator
 
 - The map feature structure is ready.
 - The app has a dedicated map screen and service contracts.
+- The app now has Silverest campus focus data and a documented off-campus handoff idea.
 - The actual Google Maps plugin has not been added yet.
 
 ## Why The Plugin Is Not Added Yet
@@ -30,18 +31,28 @@ Keep the current map shell as the fallback path for targets where the live map s
 
 ### Step 4
 
+Constrain the first map experience to Silverest campus:
+
+- default center and viewport
+- approved campus destinations
+- campus-first search and route behavior
+
+### Step 5
+
 Move from placeholder map content to:
 
 - live user location
 - campus markers
 - destination selection
 - route preview and guidance
+- optional handoff to full Google Maps for off-campus trips
 
 ## Code Seams Already Prepared
 
 - `lib/features/map/` owns the map UI and map presentation logic
 - `lib/services/maps/` is where the map provider integration should live
 - `lib/services/location/` is where device location access should live
+- `lib/core/campus/` is where Silverest campus scope data now lives
 
 ## Reminder
 

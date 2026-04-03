@@ -2,8 +2,11 @@ import 'package:flutter/material.dart';
 
 import '../viewmodels/map_view_model.dart';
 import '../widgets/map_connection_banner.dart';
+import '../widgets/campus_focus_card.dart';
+import '../widgets/live_route_preview_card.dart';
 import '../widgets/map_foundation_steps_card.dart';
 import '../widgets/map_hero_card.dart';
+import '../widgets/off_campus_handoff_card.dart';
 import '../widgets/map_platform_notice_card.dart';
 import '../widgets/map_testing_controls_card.dart';
 
@@ -56,8 +59,26 @@ class MapScreen extends StatelessWidget {
                   body: viewModel.platformBody,
                 ),
                 const SizedBox(height: 20),
+                CampusFocusCard(
+                  campusName: viewModel.campusTitle,
+                  city: viewModel.cityLabel,
+                  viewport: viewModel.viewport,
+                  destinations: viewModel.destinations,
+                ),
+                const SizedBox(height: 20),
                 MapFoundationStepsCard(
                   steps: viewModel.steps,
+                ),
+                const SizedBox(height: 20),
+                OffCampusHandoffCard(
+                  title: viewModel.offCampusHandoffTitle,
+                  body: viewModel.offCampusHandoffBody,
+                ),
+                const SizedBox(height: 20),
+                LiveRoutePreviewCard(
+                  title: viewModel.liveRouteTitle,
+                  body: viewModel.liveRouteBody,
+                  points: viewModel.liveRoutePoints,
                 ),
                 const SizedBox(height: 20),
                 MapTestingControlsCard(

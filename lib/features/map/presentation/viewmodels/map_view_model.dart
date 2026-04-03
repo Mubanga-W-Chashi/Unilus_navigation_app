@@ -1,12 +1,14 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
+import '../../../../core/campus/silverest_campus_profile.dart';
 import '../models/map_foundation_step.dart';
 
 class MapViewModel {
   const MapViewModel({required this.isOffline});
 
   final bool isOffline;
+  final SilverestCampusProfile campus = SilverestCampusProfile.current;
 
   bool get isDesktopPreview =>
       !kIsWeb &&
@@ -38,6 +40,14 @@ class MapViewModel {
       'route guidance will grow from this feature instead of being scattered '
       'through the app.';
 
+  String get campusTitle => campus.name;
+
+  String get cityLabel => campus.city;
+
+  CampusViewport get viewport => campus.viewport;
+
+  List<CampusDestination> get destinations => campus.destinations;
+
   String get platformTitle =>
       isDesktopPreview ? 'Windows is in preview mode for maps.' : 'This target is ready for map integration work.';
 
@@ -52,6 +62,26 @@ class MapViewModel {
   String get testingBody =>
       'For now, these controls let you verify startup flow and offline/online '
       'behavior without waiting for real map services or live connectivity monitoring.';
+
+  String get offCampusHandoffTitle =>
+      'Hand off to full Google Maps only when the trip leaves campus.';
+
+  String get offCampusHandoffBody =>
+      'Inside the app, search and route behavior should stay focused on Silverest. '
+      'If a person wants somewhere beyond campus, the app can optionally pass that trip to full Google Maps instead of pretending to own every journey.';
+
+  String get liveRouteTitle =>
+      'The active phone route should feel like a real navigation mode.';
+
+  String get liveRouteBody =>
+      'This current page is still the map foundation. The next screen after this should become a live route surface designed for movement, not just browsing.';
+
+  List<String> get liveRoutePoints => const [
+        'A full-screen map with the user location updating as they move.',
+        'A clear highlighted path, next-turn instruction, and ETA.',
+        'A recenter control and a start or end navigation action.',
+        'A route progress panel that stays readable while walking.',
+      ];
 
   List<MapFoundationStep> get steps => const [
         MapFoundationStep(
@@ -70,12 +100,18 @@ class MapViewModel {
           title: 'Google Maps setup',
           description:
               'Add the mobile plugin and native API-key setup once we are ready to integrate it safely.',
-          isCurrent: true,
+          isCurrent: false,
         ),
         MapFoundationStep(
           title: 'Campus data and routing',
           description:
               'Introduce destinations, markers, and route behavior on top of the map surface.',
+          isCurrent: true,
+        ),
+        MapFoundationStep(
+          title: 'Live route mode',
+          description:
+              'Upgrade from browsing to active, moving navigation for the phone experience.',
           isCurrent: false,
         ),
       ];

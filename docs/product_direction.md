@@ -4,6 +4,12 @@
 
 Unilus Navigator should help people move around the Silverest campus with less stress and more confidence. The app should feel useful first, but also emotionally considerate, polished, and easy to trust.
 
+## Product Surfaces
+
+- Android app: flagship experience for live routing and moving-location navigation
+- Web app: fast access for campus browsing, lightweight navigation, and iPhone fallback
+- iOS app: still in production, with the web app covering access in the meantime
+
 ## Who The App Is For
 
 - new students
@@ -66,6 +72,8 @@ Map foundation:
 - Google Maps API integration
 - map screen shell
 - location permissions and user position
+- Silverest campus bounds and approved-destination focus
+- optional off-campus handoff to full Google Maps
 
 ### Phase 3
 
@@ -74,6 +82,7 @@ Navigation behavior:
 - route preview
 - campus destination data
 - route guidance behavior
+- live active route screen with moving user location, ETA, and next-turn guidance
 
 ### Phase 4
 
@@ -89,6 +98,12 @@ Deep customization:
 - Keep the app approachable and grounded.
 - Personalization should feel campus-aware, not generic.
 - Mascots or emotionally expressive states should support reassurance, guidance, and delight.
+
+## Product Boundaries
+
+- The app should default to Silverest campus, not all of Lusaka.
+- Campus destinations should come from our own approved list and data model.
+- Off-campus trips can be handed off to full Google Maps instead of forcing Unilus Navigator to behave like a citywide maps product too early.
 
 ## Update Rule
 

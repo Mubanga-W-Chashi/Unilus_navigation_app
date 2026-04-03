@@ -4,6 +4,8 @@ abstract class LocationService {
   Future<bool> requestPermission();
 
   Future<LocationSnapshot?> getCurrentLocation();
+
+  Stream<LocationSnapshot> watchPosition();
 }
 
 class LocationSnapshot {

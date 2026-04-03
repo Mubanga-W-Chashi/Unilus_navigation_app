@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/platform/app_platform_context.dart';
 import '../models/feature_highlight.dart';
 import '../models/journey_stop.dart';
+import '../models/platform_access_option.dart';
 import '../models/trust_highlight.dart';
 
 class WelcomeViewModel {
-  const WelcomeViewModel();
+  const WelcomeViewModel({required this.platform});
+
+  final AppPlatformContext platform;
 
   String get badgeText => 'Made to help people feel less lost on campus';
 
@@ -19,13 +23,54 @@ class WelcomeViewModel {
 
   String get routeHeading => 'Today you are heading to the Library Annex';
 
-  String get primaryActionLabel => 'Take me somewhere';
+  String get primaryActionLabel =>
+      platform.isWebLike ? 'Use web app now' : 'Take me somewhere';
 
-  String get secondaryActionLabel => 'Explore campus first';
+  String get secondaryActionLabel =>
+      platform.isWebLike ? 'Preview campus map' : 'Explore campus first';
 
   String get confidenceMessage =>
-      'This is the kind of first impression that earns trust before a '
-      'single route is started.';
+      platform.isWebLike
+          ? 'The browser version is the fast way in, while Android is planned as the flagship live-navigation build.'
+          : 'This is the kind of first impression that earns trust before a single route is started.';
+
+  bool get showGetAppPrompt => platform.isWebLike;
+
+  bool get showPlatformAccessCard => platform.isWebLike || platform.isIos;
+
+  String get platformAccessTitle =>
+      platform.isWebLike
+          ? 'Start on the web, then graduate to the app.'
+          : 'iOS is still in production, but the product direction is already set.';
+
+  String get platformAccessBody =>
+      platform.isWebLike
+          ? 'Android is intended to become the richest experience for live campus navigation. Until then, the web app can carry browsing and campus wayfinding.'
+          : 'The iOS build is still in production, so the web experience will serve as the fallback while the native version catches up.';
+
+  List<PlatformAccessOption> get platformAccessOptions => const [
+        PlatformAccessOption(
+          icon: Icons.android_rounded,
+          title: 'Android app',
+          body:
+              'This will be the flagship experience for live routing, moving-location guidance, and richer navigation controls.',
+          isPrimary: true,
+        ),
+        PlatformAccessOption(
+          icon: Icons.phone_iphone_rounded,
+          title: 'iOS app',
+          body:
+              'Still in production. iPhone users should be able to rely on the web app in the meantime.',
+          isPrimary: false,
+        ),
+        PlatformAccessOption(
+          icon: Icons.language_rounded,
+          title: 'Web app',
+          body:
+              'Best for immediate access, campus browsing, and lightweight navigation without an install.',
+          isPrimary: false,
+        ),
+      ];
 
   List<TrustHighlight> get trustHighlights => const [
     TrustHighlight(icon: Icons.route_rounded, label: 'Clear campus routes'),
