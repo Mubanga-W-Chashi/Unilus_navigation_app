@@ -1,3 +1,5 @@
+# Unilus_navigation_app
+A Campus navigation app that assists visitors and students know exactly where to locate campus facilities with one press of a button
 # Unilus Navigator
 
 Unilus Navigator is a Flutter campus navigation app for the Unilus Silverest campus. The goal is to help students, visitors, and anyone new to the campus find where they need to go while making the experience feel calm, warm, and memorable.
