@@ -16,7 +16,7 @@ The project keeps its longer-term memory in `docs/` so progress is not lost when
 
 - The app has a structured Flutter codebase instead of a single `main.dart`
 - The app now has a state-driven startup flow with onboarding, permission, offline, and map shell screens
-- The current implemented feature set is a branded welcome flow plus a Silverest-focused map foundation
+- The current implemented feature set is a branded welcome flow, a custom Silverest-focused map foundation screen, and an active route screen scaffold
 - The experience is now platform-aware, with web/app messaging and a `Get app` prompt direction for browser-like surfaces
 - Offline/online behavior is manually simulated for now so it can be tested before real connectivity monitoring exists
 - Google Maps API integration is planned as a dedicated phase, not an afterthought

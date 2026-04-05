@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'core/state/app_state.dart';
 import 'core/state/app_state_controller.dart';
 import 'core/theme/app_theme.dart';
+import 'features/map/presentation/screens/active_route_screen.dart';
 import 'features/map/presentation/screens/map_screen.dart';
 import 'features/offline/presentation/screens/offline_screen.dart';
 import 'features/permission/presentation/screens/permission_screen.dart';
@@ -61,6 +62,14 @@ class _UnilusNavigatorAppState extends State<UnilusNavigatorApp> {
               onSimulateOfflinePressed: _controller.markOffline,
               onSimulateOnlinePressed: _controller.restoreOnline,
               onOpenPermissionPressed: _controller.goToPermissionFlow,
+              onStartRoutePressed: _controller.startActiveRoute,
+            ),
+            AppScreen.activeRoute => ActiveRouteScreen(
+              isOffline: state.isOffline,
+              onBackPressed: _controller.returnToMap,
+              onEndRoutePressed: _controller.returnToMap,
+              onSimulateOfflinePressed: _controller.markOffline,
+              onSimulateOnlinePressed: _controller.restoreOnline,
             ),
           };
         },

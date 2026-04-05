@@ -16,7 +16,12 @@ class MapViewModel {
           defaultTargetPlatform == TargetPlatform.linux ||
           defaultTargetPlatform == TargetPlatform.macOS);
 
-  String get appBarTitle => 'Map foundation';
+  String get appBarTitle => 'Unilus Navigator';
+
+  String get appBarSubtitle => 'Silverest campus';
+
+  String get satelliteAssetPath =>
+      'assets/references/silverest_satellite_reference.jpeg';
 
   String get connectionLabel =>
       isOffline ? 'Offline mode is currently active.' : 'Online mode is currently active.';
@@ -36,9 +41,21 @@ class MapViewModel {
   String get heroTitle => 'This is where live campus navigation will land.';
 
   String get heroBody =>
-      'The Google Maps integration, campus markers, destination lookup, and '
-      'route guidance will grow from this feature instead of being scattered '
-      'through the app.';
+      'Use this screen to search campus places, choose a destination, and '
+      'start navigation from a distinctly Unilus home instead of copying '
+      'Google Maps wholesale.';
+
+  String get searchHint => 'Search campus places';
+
+  List<String> get quickFilters => const [
+        'Admin',
+        'Library',
+        'Lecture Halls',
+        'Cafeteria',
+      ];
+
+  List<CampusDestination> get featuredDestinations =>
+      campus.destinations.where((destination) => destination.isPopular).toList();
 
   String get campusTitle => campus.name;
 
@@ -60,8 +77,8 @@ class MapViewModel {
               'render the real Google Map surface.';
 
   String get testingBody =>
-      'For now, these controls let you verify startup flow and offline/online '
-      'behavior without waiting for real map services or live connectivity monitoring.';
+      'Preview controls still exist behind the scenes, but the visible surface '
+      'is now closer to the branded product direction.';
 
   String get offCampusHandoffTitle =>
       'Hand off to full Google Maps only when the trip leaves campus.';
@@ -106,13 +123,13 @@ class MapViewModel {
           title: 'Campus data and routing',
           description:
               'Introduce destinations, markers, and route behavior on top of the map surface.',
-          isCurrent: true,
+          isCurrent: false,
         ),
         MapFoundationStep(
           title: 'Live route mode',
           description:
               'Upgrade from browsing to active, moving navigation for the phone experience.',
-          isCurrent: false,
+          isCurrent: true,
         ),
       ];
 }

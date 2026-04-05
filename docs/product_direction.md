@@ -74,6 +74,7 @@ Map foundation:
 - location permissions and user position
 - Silverest campus bounds and approved-destination focus
 - optional off-campus handoff to full Google Maps
+- a branded Unilus browse screen instead of a direct Google Maps clone
 
 ### Phase 3
 
@@ -104,6 +105,11 @@ Deep customization:
 - The app should default to Silverest campus, not all of Lusaka.
 - Campus destinations should come from our own approved list and data model.
 - Off-campus trips can be handed off to full Google Maps instead of forcing Unilus Navigator to behave like a citywide maps product too early.
+
+## Screen Roles
+
+- Map foundation screen: search campus places, preview destinations, start routes, and keep the product feeling uniquely Unilus.
+- Active route screen: focus on live movement, next action, ETA, and route progress while the user is walking.
 
 ## Update Rule
 

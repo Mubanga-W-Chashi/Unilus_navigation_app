@@ -52,6 +52,24 @@ class AppStateController extends ChangeNotifier {
     );
   }
 
+  void startActiveRoute() {
+    _setState(
+      _state.copyWith(
+        screen: AppScreen.activeRoute,
+        clearPreviousScreen: true,
+      ),
+    );
+  }
+
+  void returnToMap() {
+    _setState(
+      _state.copyWith(
+        screen: AppScreen.mapReady,
+        clearPreviousScreen: true,
+      ),
+    );
+  }
+
   void markOffline() {
     _setState(
       _state.copyWith(

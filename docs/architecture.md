@@ -133,4 +133,5 @@ lib/
 - Google Maps API integration should be introduced as a dedicated map feature plus supporting service/config work, not embedded randomly through UI files.
 - The browser and desktop-style experience should stay useful even before the full mobile navigation surface is complete.
 - Campus search and routing should default to Silverest-only behavior, with optional handoff to full Google Maps for off-campus journeys.
+- The map feature now has two distinct responsibilities: a custom campus-browse foundation screen and a separate active route screen for live navigation behavior.
 - This document should be updated whenever the project structure changes meaningfully.

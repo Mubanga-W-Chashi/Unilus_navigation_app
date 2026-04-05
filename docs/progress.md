@@ -22,6 +22,10 @@ Last updated: 2026-04-03
 - Added platform-aware landing behavior for browser-like surfaces, including a `Get app` prompt direction
 - Added a Silverest campus profile so the map feature can stay campus-scoped
 - Added map guidance for off-campus Google Maps handoff and future live route mode
+- Made the `Get app` bottom sheet scroll-safe for constrained desktop window heights
+- Added a branded Unilus map foundation screen with a green app bar, logo placeholder, and satellite-preview canvas
+- Added a dedicated active route screen scaffold separate from the browse/foundation map experience
+- Added local reference image assets so the current preview can visually approximate the future map surface before live Google Maps is wired in
 
 ## In Progress
 
@@ -35,7 +39,7 @@ Last updated: 2026-04-03
 - Scroll behavior needs to be validated again after the latest layout simplification
 - Offline detection is still simulated manually and is not tied to real connectivity yet
 - The actual Google Maps plugin and API-key setup have not been added yet
-- The active moving-route screen is still a planned next phase, not yet implemented
+- The current satellite map area is still a reference-image preview, not a live interactive Google Map yet
 
 ## Next Recommended Build Step
 
@@ -45,7 +49,7 @@ Build the first real interactive map and route phase:
 - add the Google Maps dependency and native platform setup
 - connect the map shell to a real provider-backed map surface
 - begin wiring location and permission services behind the UI
-- start the active route screen for on-phone navigation
+- upgrade the active route screen from scaffold to real moving navigation
 
 ## Important Planned Integrations
 

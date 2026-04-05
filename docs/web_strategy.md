@@ -34,6 +34,7 @@ Best for:
 - campus browse mode
 - lightweight navigation
 - destination discovery
+- the custom map foundation experience
 
 ### Android app
 

@@ -3,6 +3,7 @@ enum AppScreen {
   permissionRequired,
   offline,
   mapReady,
+  activeRoute,
 }
 
 enum ConnectionStatus {

@@ -9,6 +9,7 @@ This document records how Google Maps should be introduced into Unilus Navigator
 - The map feature structure is ready.
 - The app has a dedicated map screen and service contracts.
 - The app now has Silverest campus focus data and a documented off-campus handoff idea.
+- The map foundation currently uses a local satellite reference image as a visual stand-in for the future live map surface.
 - The actual Google Maps plugin has not been added yet.
 
 ## Why The Plugin Is Not Added Yet
@@ -46,6 +47,7 @@ Move from placeholder map content to:
 - destination selection
 - route preview and guidance
 - optional handoff to full Google Maps for off-campus trips
+- replace the current reference-image canvas with a real interactive satellite map
 
 ## Code Seams Already Prepared
 

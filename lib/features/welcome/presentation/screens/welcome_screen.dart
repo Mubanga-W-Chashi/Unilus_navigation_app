@@ -187,56 +187,60 @@ class _WelcomeScreenState extends State<WelcomeScreen>
   Future<void> _showGetAppSheet() async {
     await showModalBottomSheet<void>(
       context: context,
+      isScrollControlled: true,
       showDragHandle: true,
       builder: (context) {
         return SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Choose how you want to use Unilus Navigator',
-                  style: Theme.of(context).textTheme.headlineSmall,
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  'Android is planned as the flagship live-navigation build. '
-                  'iOS is still in production, and the web app is the quickest way in for now.',
-                  style: Theme.of(context).textTheme.bodyMedium,
-                ),
-                const SizedBox(height: 18),
-                ..._viewModel.platformAccessOptions.map(
-                  (option) => Padding(
-                    padding: const EdgeInsets.only(bottom: 12),
-                    child: _AccessSheetTile(
-                      icon: option.icon,
-                      title: option.title,
-                      body: option.body,
-                      isPrimary: option.isPrimary,
-                    ),
+          child: FractionallySizedBox(
+            heightFactor: 0.88,
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Choose how you want to use Unilus Navigator',
+                    style: Theme.of(context).textTheme.headlineSmall,
                   ),
-                ),
-                const SizedBox(height: 4),
-                SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton.icon(
-                    onPressed: () {
-                      Navigator.of(context).pop();
-                      widget.onSecondaryPressed();
-                    },
-                    icon: const Icon(Icons.language_rounded),
-                    label: const Padding(
-                      padding: EdgeInsets.symmetric(vertical: 14),
-                      child: Text(
-                        'Continue with web app',
-                        style: TextStyle(fontWeight: FontWeight.w700),
+                  const SizedBox(height: 12),
+                  Text(
+                    'Android is planned as the flagship live-navigation build. '
+                    'iOS is still in production, and the web app is the quickest way in for now.',
+                    style: Theme.of(context).textTheme.bodyMedium,
+                  ),
+                  const SizedBox(height: 18),
+                  ..._viewModel.platformAccessOptions.map(
+                    (option) => Padding(
+                      padding: const EdgeInsets.only(bottom: 12),
+                      child: _AccessSheetTile(
+                        icon: option.icon,
+                        title: option.title,
+                        body: option.body,
+                        isPrimary: option.isPrimary,
                       ),
                     ),
                   ),
-                ),
-              ],
+                  const SizedBox(height: 4),
+                  SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton.icon(
+                      onPressed: () {
+                        Navigator.of(context).pop();
+                        widget.onSecondaryPressed();
+                      },
+                      icon: const Icon(Icons.language_rounded),
+                      label: const Padding(
+                        padding: EdgeInsets.symmetric(vertical: 14),
+                        child: Text(
+                          'Continue with web app',
+                          style: TextStyle(fontWeight: FontWeight.w700),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         );
